@@ -1,5 +1,5 @@
 # Stage 1: Build stage (compile TypeScript)
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 
 WORKDIR /app
 
@@ -13,7 +13,7 @@ RUN npm install
 RUN npm run build
 
 # Stage 2: Production stage (run the compiled JavaScript)
-FROM node:20-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
